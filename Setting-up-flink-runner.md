@@ -65,5 +65,5 @@ docker tag apachebeam/python3.7_sdk:2.19.0.dev ${GCR_HOSTNAME}/${PROJECT_ID}/pyt
 6. tag job server
 ```
 e.g
-docker tag apachebeam/apachebeam/flink1.9_job_server:latest ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
+docker tag apachebeam/flink1.9_job_server:latest ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
 ```
