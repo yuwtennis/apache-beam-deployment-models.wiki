@@ -14,6 +14,8 @@ sudo apt-get install \
 
 2. Login to remote container registry
 
+https://cloud.google.com/container-registry/docs/advanced-authentication
+
 # INSTRUCTION
 
 ### NOTICE This instruction assumes your using GCR as container registry
