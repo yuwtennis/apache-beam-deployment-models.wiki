@@ -43,15 +43,27 @@ e.g
 ./gradlew :runners:flink:1.9:job-server-container:docker
 ```
 
-4. tag sdk image
+4. Confirm image
 
 ```
 e.g
-docker tag apachebeam/flink1.9_job_server ${GCR_HOSTNAME}/${PROJECT_ID}/IMAGE
+$ docker image list
+REPOSITORY                       TAG                 IMAGE ID            CREATED             SIZE
+apachebeam/flink1.9_job_server   latest              b4af5b0333eb        6 minutes ago       637MB
+apachebeam/python3.7_sdk         2.19.0.dev          389a612b47d1        15 minutes ago      2.17GB
+openjdk                          8                   f8146facf376        2 days ago          488MB
+python                           3.7-stretch         97a08900e824        2 days ago          940MB
 ```
 
-5. tag job server
+5. tag sdk image
+
 ```
 e.g
-docker tag apachebeam/flink1.9_job_server ${GCR_HOSTNAME}/${PROJECT_ID}/IMAGE
+docker tag apachebeam/python3.7_sdk:2.19.0.dev ${GCR_HOSTNAME}/${PROJECT_ID}/python3.7_sdk:2.19.0.dev
+```
+
+6. tag job server
+```
+e.g
+docker tag apachebeam/apachebeam/flink1.9_job_server:latest ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
 ```
