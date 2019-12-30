@@ -9,9 +9,9 @@ For python3
 ```
 sudo apt-get install \
     openjdk-8-jdk \
-    python3-setuptools \
-    python3-pip \
-    python3-venv
+    python-setuptools \
+    python-pip \
+    virtualenv
 ```
 
 2. Login to remote container registry
