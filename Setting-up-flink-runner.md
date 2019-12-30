@@ -20,6 +20,7 @@ https://cloud.google.com/container-registry/docs/advanced-authentication
 
 ### NOTICE This instruction assumes your using GCR as container registry
 
+## Build Server
 ## 1. Clone beam repository
 
 ```
@@ -85,4 +86,25 @@ docker push ${GCR_HOSTNAME}/${PROJECT_ID}/python3.7_sdk:2.19.0.dev
 
 ```
 docker push ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
+```
+
+## Target Server
+## 1. Pull image
+
+```
+docker pull ${GCR_HOSTNAME}/${PROJECT_ID}/python3.7_sdk:2.19.0.dev
+docker pull ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
+```
+
+## 2. Clone dev environment
+
+```
+git clone https://github.com/yuwtennis/beam-deployment.git
+```
+
+## 3. Starup docker compose
+
+```
+cd beam-deployment/flink-session-cluster
+docker compose up
 ```
