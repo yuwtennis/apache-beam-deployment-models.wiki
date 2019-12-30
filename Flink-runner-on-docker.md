@@ -20,6 +20,15 @@ https://cloud.google.com/container-registry/docs/advanced-authentication
 
 ### NOTICE This instruction assumes your using GCR as container registry
 
+In this instruction , I am using below environment variables.
+
+|Variable|Value|
+|--------|-----|
+|SDK_VERSION|One of _java , sdk , py2 , py35 , py36 , py37_ (see https://beam.apache.org/documentation/runtime/environments/#buidling-container-images)|
+|FLINK_VERSION|One of 1.7, 1.8, 1.9 (see https://beam.apache.org/documentation/runners/flink/)|
+|GCR_HOSTNAME|One of gcr.io, us.gcr.io, eu.gcr.io, asia.gcr.io (see https://cloud.google.com/container-registry/docs/pushing-and-pulling)|
+|PROJECT_ID|Your google cloud platform _project id_|
+
 ## Build Server
 ## 1. Clone beam repository
 
@@ -33,15 +42,13 @@ cd beam
 https://beam.apache.org/documentation/runtime/environments/#buidling-container-images
 
 ```
-e.g
-./gradlew :sdks:python:container:py37:docker
+./gradlew :sdks:python:container:${SDK_VERSION}:docker
 ```
 
 ## 3. Build job server
 
 ```
-e.g
-./gradlew :runners:flink:1.9:job-server-container:docker
+./gradlew :runners:flink:${FLINK_VERSION}:job-server-container:docker
 ```
 
 ## 4. Confirm image
@@ -61,15 +68,14 @@ python                           3.7-stretch         97a08900e824        2 days 
 ### Tag sdk image
 
 ```
-e.g
-docker tag apachebeam/python3.7_sdk:2.19.0.dev ${GCR_HOSTNAME}/${PROJECT_ID}/python3.7_sdk:2.19.0.dev
+docker tag apachebeam/python${SDK_VERSION}_sdk:latest ${GCR_HOSTNAME}/${PROJECT_ID}/python${SDK_VERSION}_sdk:latest
 ```
 
 ### Tag job server image
 
 ```
 e.g
-docker tag apachebeam/flink1.9_job_server:latest ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
+docker tag apachebeam/flink${FLINK_VERSION}_job_server:latest ${GCR_HOSTNAME}/${PROJECT_ID}/flink${FLINK_VERSION}}_job_server:latest
 ```
 
 ## 6. Push image to container registry
@@ -79,21 +85,21 @@ https://cloud.google.com/container-registry/docs/pushing-and-pulling
 ### Push sdk
 
 ```
-docker push ${GCR_HOSTNAME}/${PROJECT_ID}/python3.7_sdk:2.19.0.dev
+docker push ${GCR_HOSTNAME}/${PROJECT_ID}/python${SDK_VERSION}_sdk:latest
 ```
 
 ### Push job server
 
 ```
-docker push ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
+docker push ${GCR_HOSTNAME}/${PROJECT_ID}/flink${FLINK_VERSION}_job_server:latest
 ```
 
 ## Target Server
 ## 1. Pull image
 
 ```
-docker pull ${GCR_HOSTNAME}/${PROJECT_ID}/python3.7_sdk:2.19.0.dev
-docker pull ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
+docker pull ${GCR_HOSTNAME}/${PROJECT_ID}/python${SDK_VERSION}_sdk:latest
+docker pull ${GCR_HOSTNAME}/${PROJECT_ID}/flink${FLINK_VERSION}_job_server:latest
 ```
 
 ## 2. Clone dev environment
@@ -105,6 +111,6 @@ git clone https://github.com/yuwtennis/beam-deployment.git
 ## 3. Starup docker compose
 
 ```
-cd beam-deployment/flink-session-cluster
+cd beam-deployment/flink-session-cluster/docker
 docker compose up
 ```
