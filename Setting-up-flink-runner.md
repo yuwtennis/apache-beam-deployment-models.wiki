@@ -55,15 +55,34 @@ openjdk                          8                   f8146facf376        2 days 
 python                           3.7-stretch         97a08900e824        2 days ago          940MB
 ```
 
-5. tag sdk image
+5. tag images
+
+### Tag sdk image
 
 ```
 e.g
 docker tag apachebeam/python3.7_sdk:2.19.0.dev ${GCR_HOSTNAME}/${PROJECT_ID}/python3.7_sdk:2.19.0.dev
 ```
 
-6. tag job server
+### Tag job server image
+
 ```
 e.g
 docker tag apachebeam/flink1.9_job_server:latest ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
+```
+
+7. Push image to container registry
+
+https://cloud.google.com/container-registry/docs/pushing-and-pulling
+
+### Push sdk
+
+```
+docker push ${GCR_HOSTNAME}/${PROJECT_ID}/python3.7_sdk:2.19.0.dev
+```
+
+### Push job server
+
+```
+docker push ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
 ```
