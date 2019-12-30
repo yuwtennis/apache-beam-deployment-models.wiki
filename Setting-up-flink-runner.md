@@ -40,7 +40,7 @@ e.g
 
 ```
 e.g
-./gradlew runners:flink:1.9:job-server-container:docker
+./gradlew :runners:flink:1.9:job-server-container:docker
 ```
 
 4. tag sdk image
