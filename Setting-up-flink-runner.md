@@ -4,8 +4,6 @@
 
 https://github.com/apache/beam#getting-started
 
-For python3
-
 ```
 sudo apt-get install \
     openjdk-8-jdk \
