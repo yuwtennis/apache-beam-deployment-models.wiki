@@ -1,6 +1,6 @@
 # Prerequisite
 
-1. Prepare Environment
+## 1. Prepare Environment
 
 https://github.com/apache/beam#getting-started
 
@@ -12,7 +12,7 @@ sudo apt-get install \
     virtualenv
 ```
 
-2. Login to remote container registry
+## 2. Login to remote container registry
 
 https://cloud.google.com/container-registry/docs/advanced-authentication
 
@@ -20,14 +20,14 @@ https://cloud.google.com/container-registry/docs/advanced-authentication
 
 ### NOTICE This instruction assumes your using GCR as container registry
 
-1. Clone beam repository
+## 1. Clone beam repository
 
 ```
 git clone https://github.com/apache/beam.git
 cd beam
 ```
 
-2. Build harness container
+## 2. Build harness container
 
 https://beam.apache.org/documentation/runtime/environments/#buidling-container-images
 
@@ -36,14 +36,14 @@ e.g
 ./gradlew :sdks:python:container:py37:docker
 ```
 
-3. Build job server
+## 3. Build job server
 
 ```
 e.g
 ./gradlew :runners:flink:1.9:job-server-container:docker
 ```
 
-4. Confirm image
+## 4. Confirm image
 
 ```
 e.g
@@ -55,7 +55,7 @@ openjdk                          8                   f8146facf376        2 days 
 python                           3.7-stretch         97a08900e824        2 days ago          940MB
 ```
 
-5. tag images
+## 5. tag images
 
 ### Tag sdk image
 
@@ -71,7 +71,7 @@ e.g
 docker tag apachebeam/flink1.9_job_server:latest ${GCR_HOSTNAME}/${PROJECT_ID}/flink1.9_job_server:latest
 ```
 
-7. Push image to container registry
+## 6. Push image to container registry
 
 https://cloud.google.com/container-registry/docs/pushing-and-pulling
 
