@@ -1,6 +1,6 @@
 Welcome to the beam-deployment wiki!
 
-## Example deployment model using apache flink
+## Sample deployment model using apache flink
 
 1. Deploying _flink runner_ using flink deployed on _virtual instance_ (TODO)
 
