@@ -24,10 +24,10 @@ In this instruction , I am using below environment variables.
 
 |Variable|Value|
 |--------|-----|
-|BEAM_RELEASE|See [releases](https://github.com/apache/beam/branches/all?utf8=%E2%9C%93&query=release) (e.g _release-2.17.0_)|
+|BEAM_RELEASE|See [beam releases](https://github.com/apache/beam/branches/all?utf8=%E2%9C%93&query=release) (e.g _release-2.17.0_)|
 |SDK_VERSION|See [sdk versions](https://beam.apache.org/documentation/runtime/environments/#buidling-container-images) (e.g _py37_)|
 |FLINK_VERSION|See [flink versions](https://beam.apache.org/documentation/runners/flink/) (e.g _1.9_)|
-|GCR_HOSTNAME|See [ostnames](https://cloud.google.com/container-registry/docs/pushing-and-pulling) (e.g _asia.gcr.io_)|
+|GCR_HOSTNAME|See [hostnames](https://cloud.google.com/container-registry/docs/pushing-and-pulling) (e.g _asia.gcr.io_)|
 |PROJECT_ID|Your google cloud platform _project id_|
 
 ## Build Server
@@ -43,13 +43,13 @@ cd beam
 https://beam.apache.org/documentation/runtime/environments/#buidling-container-images
 
 ```
-./gradlew :sdks:python:container:${SDK_VERSION}:docker -Pdocker-tag=${BEAM_RELEASE}
+./gradlew :sdks:python:container:${SDK_VERSION}:dockerPush -Pdocker-repository-root=${GCR_HOSTNAME}/${PROJECT_ID} -Pdocker-tag=${BEAM_RELEASE}
 ```
 
 ## 3. Build job server
 
 ```
-./gradlew :runners:flink:${FLINK_VERSION}:job-server-container:docker -Pdocker-tag=${BEAM_RELEASE}
+./gradlew :runners:flink:${FLINK_VERSION}:job-server-container:dockerPush -Pdocker-repository-root=${GCR_HOSTNAME}/${PROJECT_ID} -Pdocker-tag=${BEAM_RELEASE}
 ```
 
 ## 4. Confirm image
@@ -64,22 +64,7 @@ openjdk                          8                   f8146facf376        2 days 
 python                           3.7-stretch         97a08900e824        2 days ago          940MB
 ```
 
-## 5. tag images
-
-### Tag sdk image
-
-```
-docker tag apachebeam/python${SDK_VERSION}_sdk:latest ${GCR_HOSTNAME}/${PROJECT_ID}/python${SDK_VERSION}_sdk:latest
-```
-
-### Tag job server image
-
-```
-e.g
-docker tag apachebeam/flink${FLINK_VERSION}_job_server:latest ${GCR_HOSTNAME}/${PROJECT_ID}/flink${FLINK_VERSION}}_job_server:latest
-```
-
-## 6. Push image to container registry
+## 5. Push image to container registry
 
 https://cloud.google.com/container-registry/docs/pushing-and-pulling
 
@@ -95,7 +80,7 @@ docker push ${GCR_HOSTNAME}/${PROJECT_ID}/python${SDK_VERSION}_sdk:latest
 docker push ${GCR_HOSTNAME}/${PROJECT_ID}/flink${FLINK_VERSION}_job_server:latest
 ```
 
-## Target Server
+## On Target Server
 ## 1. Pull image
 
 ```
