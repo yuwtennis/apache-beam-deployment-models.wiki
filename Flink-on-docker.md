@@ -1,6 +1,6 @@
 # Prerequisite
 
-## 1. Prepare Environment
+### 1. Prepare Environment
 
 https://github.com/apache/beam#getting-started
 
@@ -12,7 +12,7 @@ sudo apt-get install \
     virtualenv
 ```
 
-## 2. Login to remote container registry
+### 2. Login to remote container registry
 
 https://cloud.google.com/container-registry/docs/advanced-authentication
 
@@ -30,15 +30,15 @@ In this instruction , I am using below environment variables.
 |GCR_HOSTNAME|See [hostnames](https://cloud.google.com/container-registry/docs/pushing-and-pulling) (e.g _asia.gcr.io_)|
 |PROJECT_ID|Your google cloud platform _project id_|
 
-## Build Server
-## 1. Clone beam repository
+## On build server
+### 1. Clone beam repository
 
 ```
 git clone https://github.com/apache/beam.git
 cd beam
 ```
 
-## 2. Build harness container
+### 2. Build harness container
 
 https://beam.apache.org/documentation/runtime/environments/#buidling-container-images
 
@@ -46,27 +46,27 @@ https://beam.apache.org/documentation/runtime/environments/#buidling-container-i
 ./gradlew :sdks:python:container:${SDK_VERSION}:dockerPush -Pdocker-repository-root=${GCR_HOSTNAME}/${PROJECT_ID} -Pdocker-tag=${BEAM_RELEASE}
 ```
 
-## 3. Build job server
+### 3. Build job server
 
 ```
 ./gradlew :runners:flink:${FLINK_VERSION}:job-server-container:dockerPush -Pdocker-repository-root=${GCR_HOSTNAME}/${PROJECT_ID} -Pdocker-tag=${BEAM_RELEASE}
 ```
 
-## 4. Confirm image
+### 4. Confirm image
 
 ```
 for r in `gcloud container images list --repository=${GCR_HOSTNAME}/${PROJECT_ID} | grep -v NAME`; do echo $r; gcloud container images list-tags ${r}; echo ""; done
 ```
 
-## On Target Server
+## On target server
 
-## 1. Clone dev environment
+### 1. Clone dev environment
 
 ```
 git clone https://github.com/yuwtennis/beam-deployment.git
 ```
 
-## 2. Starup docker compose
+### 2. Start docker compose
 
 ```
 cd beam-deployment/flink-session-cluster/docker
