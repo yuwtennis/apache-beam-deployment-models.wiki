@@ -55,46 +55,18 @@ https://beam.apache.org/documentation/runtime/environments/#buidling-container-i
 ## 4. Confirm image
 
 ```
-e.g
-$ docker image list
-REPOSITORY                       TAG                 IMAGE ID            CREATED             SIZE
-apachebeam/flink1.9_job_server   latest              b4af5b0333eb        6 minutes ago       637MB
-apachebeam/python3.7_sdk         2.19.0.dev          389a612b47d1        15 minutes ago      2.17GB
-openjdk                          8                   f8146facf376        2 days ago          488MB
-python                           3.7-stretch         97a08900e824        2 days ago          940MB
-```
-
-## 5. Push image to container registry
-
-https://cloud.google.com/container-registry/docs/pushing-and-pulling
-
-### Push sdk
-
-```
-docker push ${GCR_HOSTNAME}/${PROJECT_ID}/python${SDK_VERSION}_sdk:latest
-```
-
-### Push job server
-
-```
-docker push ${GCR_HOSTNAME}/${PROJECT_ID}/flink${FLINK_VERSION}_job_server:latest
+for r in `gcloud container images list --repository=${GCR_HOSTNAME}/${PROJECT_ID} | grep -v NAME`; do echo $r; gcloud container images list-tags ${r}; echo ""; done
 ```
 
 ## On Target Server
-## 1. Pull image
 
-```
-docker pull ${GCR_HOSTNAME}/${PROJECT_ID}/python${SDK_VERSION}_sdk:latest
-docker pull ${GCR_HOSTNAME}/${PROJECT_ID}/flink${FLINK_VERSION}_job_server:latest
-```
-
-## 2. Clone dev environment
+## 1. Clone dev environment
 
 ```
 git clone https://github.com/yuwtennis/beam-deployment.git
 ```
 
-## 3. Starup docker compose
+## 2. Starup docker compose
 
 ```
 cd beam-deployment/flink-session-cluster/docker
