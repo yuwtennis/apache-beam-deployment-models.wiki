@@ -49,7 +49,7 @@ https://beam.apache.org/documentation/runtime/environments/#buidling-container-i
 ## 3. Build job server
 
 ```
-./gradlew :runners:flink:${FLINK_VERSION}:job-server-container:docker-Pdocker-tag=${BEAM_RELEASE}
+./gradlew :runners:flink:${FLINK_VERSION}:job-server-container:docker -Pdocker-tag=${BEAM_RELEASE}
 ```
 
 ## 4. Confirm image
