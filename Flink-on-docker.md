@@ -24,9 +24,10 @@ In this instruction , I am using below environment variables.
 
 |Variable|Value|
 |--------|-----|
-|SDK_VERSION|One of _java , sdk , py2 , py35 , py36 , py37_ (see https://beam.apache.org/documentation/runtime/environments/#buidling-container-images)|
-|FLINK_VERSION|One of _1.7, 1.8, 1.9_ (see https://beam.apache.org/documentation/runners/flink/)|
-|GCR_HOSTNAME|One of _gcr.io, us.gcr.io, eu.gcr.io, asia.gcr.io_ (see https://cloud.google.com/container-registry/docs/pushing-and-pulling)|
+|BEAM_RELEASE|See [releases](https://github.com/apache/beam/branches/all?utf8=%E2%9C%93&query=release) (e.g _release-2.17.0_)|
+|SDK_VERSION|See [supported sdk versions](https://beam.apache.org/documentation/runtime/environments/#buidling-container-images) (e.g _py37_)|
+|FLINK_VERSION|See [supported flink versions](https://beam.apache.org/documentation/runners/flink/) (e.g _1.9_)|
+|GCR_HOSTNAME|See [supported hostnames](https://cloud.google.com/container-registry/docs/pushing-and-pulling) (e.g _asia.gcr.io_)|
 |PROJECT_ID|Your google cloud platform _project id_|
 
 ## Build Server
