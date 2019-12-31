@@ -34,7 +34,7 @@ In this instruction , I am using below environment variables.
 ### 1. Clone beam repository
 
 ```
-git clone https://github.com/apache/beam.git
+git clone https://github.com/apache/beam.git -b ${BEAM_RELEASE}
 cd beam
 ```
 
