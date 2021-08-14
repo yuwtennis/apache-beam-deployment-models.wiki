@@ -1,1 +1,3 @@
-![](https://docs.google.com/presentation/d/1bmy7ZR4Wt9vWMyrLHH2yx5lv35xjYDnJmK_ss7ULIxU/edit#slide=id.ge8a27fd513_0_0)
+
+## Architecture
+![](https://github.com/yuwtennis/apache-beam-deployment-models/blob/feature/spark-cluster/imgs/spark-cluster.png)
