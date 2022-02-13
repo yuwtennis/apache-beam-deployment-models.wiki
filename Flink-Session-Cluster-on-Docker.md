@@ -21,6 +21,7 @@ https://cloud.google.com/container-registry/docs/advanced-authentication
 
 # INSTRUCTION
 
+### NOTICE Should be done with root user
 ### NOTICE This instruction assumes your using GCR as container registry
 
 In this instruction , I am using below environment variables.
