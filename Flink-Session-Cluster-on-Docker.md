@@ -8,7 +8,11 @@ https://github.com/apache/beam#getting-started
 
 * debian == 11.2
 * python == 3.9.2
-* [go](https://go.dev/doc/install) == 1.17.7
+* [go](https://go.dev/doc/install) == 1.16.12
+
+```
+apt install python3-venv
+```
 
 ### 2. Login to remote container registry
 
