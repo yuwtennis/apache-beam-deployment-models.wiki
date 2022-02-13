@@ -9,9 +9,10 @@ https://github.com/apache/beam#getting-started
 * debian == 11.2
 * python == 3.9.2
 * [go](https://go.dev/doc/install) == 1.16.12
+* docker-engine == 20.10.12
 
 ```
-apt install python3-venv
+apt install python3-venv python3-pip
 ```
 
 ### 2. Login to remote container registry
