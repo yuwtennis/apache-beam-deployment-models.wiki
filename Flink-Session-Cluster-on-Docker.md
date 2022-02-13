@@ -6,13 +6,9 @@ This page guides through how to create custom container for flink session cluste
 
 https://github.com/apache/beam#getting-started
 
-```
-sudo apt-get install \
-    openjdk-8-jdk \
-    python-setuptools \
-    python-pip \
-    virtualenv
-```
+* debian == 11.2
+* python == 3.9.2
+* [go](https://go.dev/doc/install) == 1.17.7
 
 ### 2. Login to remote container registry
 
